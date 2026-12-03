@@ -1,0 +1,11 @@
+# Puzzle inputs are personal; AoC asks not to publish them
+**/inputs/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Go / Rust build output
+/go/bin/
+target/
