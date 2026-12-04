@@ -2,20 +2,20 @@ from pathlib import Path
 
 
 def distance(waypoints: str) -> int:
-    wei = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
-    wrp = 0
+    dis = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
+    lap = 0
     pre = 0
     for p in waypoints:
-        if wei[p] - pre <= 0:
-            wrp += 1
-        pre = wei[p]
+        if dis[p] - pre <= 0:
+            lap += 1
+        pre = dis[p]
 
-    return wei[waypoints[-1]] + (wrp * 6)
+    return dis[waypoints[-1]] + (lap * 6)
 
 
 def rearrange(waypoints: str) -> str:
-    wei = {"r": 0, "o": 5, "y": 4, "g": 3, "b": 2, "v": 1}
-    return "".join(sorted(waypoints, key=wei.get))
+    rank = {"r": 0, "o": 5, "y": 4, "g": 3, "b": 2, "v": 1}
+    return "".join(sorted(waypoints, key=rank.get))
 
 
 if __name__ == "__main__":
