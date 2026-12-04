@@ -25,14 +25,15 @@ class CoordsParser:
 
 
 def count_squares(parser: CoordsParser) -> int:
+    coords = parser.coords
     squares = 0
-    for x, y in parser.coords:
+    for x, y in coords:
         for i in range(x + 1, parser.grid[0]):
             d = i - x
             if (
-                (x + d, y + d) in parser.coords
-                and (x + d, y) in parser.coords
-                and (x, y + d) in parser.coords
+                (x + d, y + d) in coords
+                and (x + d, y) in coords
+                and (x, y + d) in coords
             ):
                 squares += 1
 
@@ -40,14 +41,15 @@ def count_squares(parser: CoordsParser) -> int:
 
 
 def count_rotated_square(parser: CoordsParser) -> int:
+    coords = parser.coords
     rotated_squares = 0
-    for x, y in parser.coords:
+    for x, y in coords:
         for i in range(x + 1, parser.grid[0]):
             for j in range(y + 1, parser.grid[1]):
-                if (i, j) in parser.coords:
-                    p_b = (x + j - y, x - i + y)
-                    p_c = (i + j - y, x - i + j)
-                    if p_b in parser.coords and p_c in parser.coords:
+                if (i, j) in coords:
+                    a = (x + j - y, x - i + y)
+                    b = (i + j - y, x - i + j)
+                    if a in coords and b in coords:
                         rotated_squares += 1
 
     return rotated_squares
