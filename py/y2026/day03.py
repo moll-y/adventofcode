@@ -10,12 +10,8 @@ class CoordsParser:
         self._x = -1
 
     @property
-    def grid(self) -> Point:
-        return self._x + 1, self._y + 1
-
-    @property
-    def coords(self) -> frozenset[Point]:
-        return frozenset(self._coords)
+    def coords(self) -> set[Point]:
+        return self._coords
 
     def feed_line(self, line: str):
         self._y += 1
@@ -24,35 +20,37 @@ class CoordsParser:
                 self._coords.add((self._x, self._y))
 
 
-def count_squares(parser: CoordsParser) -> int:
-    coords = parser.coords
-    squares = 0
+def count_squares(coords: set[Point]) -> int:
+    count = 0
     for x, y in coords:
-        for i in range(x + 1, parser.grid[0]):
-            d = i - x
+        for i, j in coords:
+            dx = i - x
+            dy = j - y
             if (
-                (x + d, y + d) in coords
-                and (x + d, y) in coords
-                and (x, y + d) in coords
+                dx > 0
+                and dy == 0
+                and (x + dx, y) in coords
+                and (x, y + dx) in coords
+                and (x + dx, y + dx) in coords
             ):
-                squares += 1
+                count += 1
 
-    return squares
+    return count
 
 
-def count_rotated_square(parser: CoordsParser) -> int:
-    coords = parser.coords
-    rotated_squares = 0
+def count_rotated_squares(coords: set[Point]) -> int:
+    count = 0
     for x, y in coords:
-        for i in range(x + 1, parser.grid[0]):
-            for j in range(y + 1, parser.grid[1]):
-                if (i, j) in coords:
-                    a = (x + j - y, x - i + y)
-                    b = (i + j - y, x - i + j)
-                    if a in coords and b in coords:
-                        rotated_squares += 1
+        for i, j in coords:
+            dx = i - x
+            dy = j - y
+            if dx > 0 and dy > 0:
+                a = (x + dy, y - dx)
+                b = (i + dy, j - dx)
+                if a in coords and b in coords:
+                    count += 1
 
-    return rotated_squares
+    return count
 
 
 if __name__ == "__main__":
@@ -64,10 +62,12 @@ if __name__ == "__main__":
         for line in file:
             parser.feed_line(line)
 
+    coords = parser.coords
+
     # part 1
     # print: 283
-    print(count_squares(parser))
+    print(count_squares(coords))
 
     # part 2
     # print: 947
-    print(count_squares(parser) + count_rotated_square(parser))
+    print(count_squares(coords) + count_rotated_squares(coords))

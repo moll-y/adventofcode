@@ -1,4 +1,4 @@
-from y2026.day03 import CoordsParser, count_rotated_square, count_squares
+from y2026.day03 import CoordsParser, count_rotated_squares, count_squares
 
 
 def test_parse_coordinates():
@@ -13,7 +13,6 @@ def test_parse_coordinates():
     parser.feed_line(".....\n")
     parser.feed_line(".#..#\n")
     parser.feed_line(".....\n")
-    assert parser.grid == (5, 10)
     assert parser.coords == {
         (0, 0),
         (4, 0),
@@ -33,7 +32,7 @@ def test_count_1_square():
     parser.feed_line(".....")
     parser.feed_line(".....\n")
     parser.feed_line("#...#")
-    assert count_squares(parser) == 1
+    assert count_squares(parser.coords) == 1
 
 
 def test_count_2_squares():
@@ -42,7 +41,7 @@ def test_count_2_squares():
     parser.feed_line(".##.\n")
     parser.feed_line(".##.\n")
     parser.feed_line("#..#\n")
-    assert count_squares(parser) == 2
+    assert count_squares(parser.coords) == 2
 
 
 def test_count_30_squares():
@@ -52,7 +51,7 @@ def test_count_30_squares():
     parser.feed_line("#####\n")
     parser.feed_line("#####\n")
     parser.feed_line("#####\n")
-    assert count_squares(parser) == 30
+    assert count_squares(parser.coords) == 30
 
 
 def test_count_1_rotated_square():
@@ -62,7 +61,7 @@ def test_count_1_rotated_square():
     parser.feed_line(".....")
     parser.feed_line("#....")
     parser.feed_line("...#.")
-    assert count_rotated_square(parser) == 1
+    assert count_rotated_squares(parser.coords) == 1
 
 
 def test_count_6_rotated_squares():
@@ -74,7 +73,7 @@ def test_count_6_rotated_squares():
     parser.feed_line("#....#.")
     parser.feed_line("..#....")
     parser.feed_line("....#..")
-    assert count_rotated_square(parser) == 6
+    assert count_rotated_squares(parser.coords) == 6
 
 
 def test_count_196_rotated_squares():
@@ -86,5 +85,5 @@ def test_count_196_rotated_squares():
     parser.feed_line("#######")
     parser.feed_line("#######")
     parser.feed_line("#######")
-    total = count_squares(parser) + count_rotated_square(parser)
+    total = count_squares(parser.coords) + count_rotated_squares(parser.coords)
     assert total == 196
