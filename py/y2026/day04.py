@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 def shortest_sequence(barcode: list[str]) -> int:
-    for i in range(1, len(barcode) + 1):
+    for i in range(1, len(barcode)):
         sequence = barcode[:i]
         for j in range(len(sequence), len(barcode), len(sequence)):
             if not comp(sequence, barcode[j : j + len(sequence)]):
@@ -10,7 +10,6 @@ def shortest_sequence(barcode: list[str]) -> int:
         else:
             return len(sequence)
 
-    # This line is never reached.
     return len(barcode)
 
 
