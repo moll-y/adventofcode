@@ -10,14 +10,15 @@ def shortest_sequence(barcode: list[str]) -> int:
         else:
             return len(sequence)
 
-    return -1
+    # This line is never reached.
+    return len(barcode)
 
 
-def comp(sequence: list[str], slice: list[str]) -> bool:
-    for i, (a, b) in enumerate(zip(sequence, slice)):
+def comp(sequence: list[str], chunk: list[str]) -> bool:
+    for i, (a, b) in enumerate(zip(sequence, chunk)):
         if a == "?":
             sequence[i] = b
-        elif a != "?" and b != "?" and b != a:
+        elif b != "?" and b != a:
             return False
 
     return True
